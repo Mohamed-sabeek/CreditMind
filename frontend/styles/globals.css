@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+}
+
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+:root {
+  --primary-bg: #0B0C10;
+  --secondary-bg: #1F2833;
+  --primary-accent: #66FCF1;
+  --secondary-accent: #45A29E;
+  --text-main: #C5C6C7;
+}
+
+body {
+  background-color: var(--primary-bg);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+.glass-card {
+  background: rgba(31, 40, 51, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(102, 252, 241, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.cyan-glow {
+  box-shadow: 0 0 20px rgba(102, 252, 241, 0.2);
+}
+
+.cyan-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(102, 252, 241, 0.4);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@media print {
+
+  /* Hide chrome elements */
+  aside,
+  .print\:hidden,
+  nav {
+    display: none !important;
+  }
+
+  /* Layout reset */
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main {
+    margin-left: 0 !important;
+    padding: 12px !important;
+    width: 100% !important;
+  }
+
+  /* Force ALL text to print dark */
+  *,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  td,
+  th,
+  li,
+  a,
+  label,
+  div {
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Cards */
+  .glass-card,
+  [class*="glass"] {
+    background: #f4f4f5 !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Accent backgrounds */
+  [class*="bg-primary-accent"],
+  [class*="bg-green-400"],
+  [class*="bg-yellow-400"],
+  [class*="bg-red-400"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Borders */
+  [class*="border-white"] {
+    border-color: #e4e4e7 !important;
+  }
+
+  /* Progress bars — keep colours */
+  [class*="bg-green-400"]:not(.glass-card) {
+    background-color: #4ade80 !important;
+  }
+
+  [class*="bg-yellow-400"]:not(.glass-card) {
+    background-color: #facc15 !important;
+  }
+
+  [class*="bg-red-400"]:not(.glass-card) {
+    background-color: #f87171 !important;
+  }
+
+  /* Page breaks */
+  .glass-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
